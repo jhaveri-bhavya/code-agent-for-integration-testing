@@ -9,7 +9,10 @@ from langgraph.errors import GraphRecursionError
 from langgraph.graph import START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 
-from code_agent import sandbox, vectorstore  # module imports avoid the run_python name clash
+from code_agent import (  # module imports avoid the run_python name clash
+    sandbox,
+    vectorstore,
+)
 from code_agent.config import LISA_API_KEY, LISA_BASE_URL, LISA_MODEL
 
 # Qwen3-Coder's recommended sampling; greedy decoding makes it repeat itself.
