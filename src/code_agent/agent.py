@@ -50,6 +50,27 @@ def agent_node(state: MessagesState) -> dict:
     return {"messages": [llm.bind_tools(TOOLS).invoke([SystemMessage(SYSTEM)] + state["messages"])]}
 
 
+def suggest_next(messages: list) -> list[str]:
+    """Ask the LLM for 3 short follow-up prompts, one per line. Returns [] on any error.
+
+    Args:
+        messages: The conversation, as returned by `graph.invoke(...)["messages"]`.
+
+    Returns:
+        Up to 3 follow-up prompts the user could send next.
+    """
+    try:
+        question = next(m.content for m in reversed(messages) if m.type == "human")
+        answer = next(m.content for m in reversed(messages) if m.type == "ai" and m.content)
+        reply = llm.invoke(f"Question: {question}\n\nAnswer: {answer}\n\n"
+                           "Write 3 short follow-up prompts the user could send next, "
+                           "one per line, no numbering.").content
+        lines = [ln.strip().lstrip("-*• ").strip() for ln in reply.splitlines()]
+        return [ln for ln in lines if ln][:3]
+    except Exception:
+        return []
+
+
 g = StateGraph(MessagesState)
 g.add_node("agent", agent_node)
 g.add_node("tools", ToolNode(TOOLS))
