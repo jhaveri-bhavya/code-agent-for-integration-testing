@@ -5,7 +5,6 @@ from collections import Counter
 from pathlib import Path
 
 from datasets import load_dataset
-
 from docling.document_converter import DocumentConverter
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
