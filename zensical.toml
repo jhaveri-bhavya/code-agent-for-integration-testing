@@ -24,6 +24,8 @@ paths = ["src"]
 
 [project.plugins.mkdocstrings.handlers.python.options]
 docstring_style = "google"
+show_root_heading = true  # a heading per module, under the section headings in reference.md
+heading_level = 3
 
 [project.theme]
 # variant = "classic"
