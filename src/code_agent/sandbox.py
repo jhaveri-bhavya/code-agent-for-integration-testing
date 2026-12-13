@@ -20,7 +20,7 @@ def run_python(code: str, filename: str = "main.py", timeout: int = 30) -> str:
 
     Returns:
         `exit_code=<n>` followed by the last 4000 characters of stdout and stderr,
-        or an error message if the run timed out.
+        or `error: <type>: <message>` if the run timed out or Docker failed.
     """
     filename = Path(filename).name  # no "../" escapes out of the workspace
     WORKSPACE.mkdir(exist_ok=True)
@@ -32,12 +32,12 @@ def run_python(code: str, filename: str = "main.py", timeout: int = 30) -> str:
     try:
         status = c.wait(timeout=timeout)["StatusCode"]
         return f"exit_code={status}\n{c.logs().decode()[-4000:]}"
-    except Exception:
+    except Exception as e:  # requests' ReadTimeout when the run outlives `timeout`
         try:
             c.kill()
         except Exception:
             pass
-        return f"error: timed out after {timeout}s"
+        return f"error: {type(e).__name__}: {e}"
     finally:
         c.remove(force=True)
 

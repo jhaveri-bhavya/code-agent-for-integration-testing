@@ -77,7 +77,7 @@ def suggest_next(messages: list) -> list[str]:
 
 g = StateGraph(MessagesState)
 g.add_node("agent", agent_node)
-g.add_node("tools", ToolNode(TOOLS))
+g.add_node("tools", ToolNode(TOOLS, handle_tool_errors=True))  # model sees the error text instead of the turn crashing
 g.add_edge(START, "agent")
 g.add_conditional_edges("agent", tools_condition)  # goes to tools or END
 g.add_edge("tools", "agent")
