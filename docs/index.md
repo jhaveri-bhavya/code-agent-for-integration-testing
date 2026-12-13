@@ -1,6 +1,9 @@
 # Code Agent
 
-A chat app where you ask questions about your PDFs plus three small open datasets (code problems and Wikipedia Q&A). The agent has two tools:
+A coding agent that can be used in software integration testing. LISA AI is Hochschule Hof's (University of Applied Sciences Hof) coding model. 
+
+
+Currently it has the following tools:
 
 1. **`search_docs`** looks up relevant chunks in Milvus.
 2. **`run_python`** writes a Python file into `./workspace` and runs it in a throw-away Docker container with no network, then reads the output.

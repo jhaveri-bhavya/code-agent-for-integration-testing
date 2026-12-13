@@ -1,6 +1,8 @@
 # Code Agent
 
-A local chat app that answers questions about your PDFs plus three small open datasets (code problems and Wikipedia passages). The agent is built with LangGraph and an OpenAI-compatible LLM (LISA), and it has two tools. `search_docs` retrieves chunks from Milvus. `run_python` writes code into `./workspace` and runs it in a throw-away Docker container with no network. The Streamlit UI shows starter prompts on an empty chat and suggested next steps after each answer, and MLflow records every agent run as a trace.
+A coding agent that can be used in software integration testing.  
+
+ The agent is built with LangGraph and an OpenAI-compatible LLM (LISA), which is Hochschule Hof's (University of Applied Sciences Hof) coding model. For now, the agent has two tools. `search_docs` retrieves chunks from Milvus. `run_python` writes code into `./workspace` and runs it in a throw-away Docker container with no network. The Streamlit UI shows starter prompts on an empty chat and suggested next steps after each answer, and MLflow records every agent run as a trace.
 
 ## Quickstart
 
