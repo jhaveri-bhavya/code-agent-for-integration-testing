@@ -2,6 +2,7 @@
 
 import sys
 
+import mlflow
 from langchain_core.messages import SystemMessage
 from langchain_core.tools import tool
 from langchain_openai import ChatOpenAI
@@ -14,6 +15,9 @@ from code_agent import (  # module imports avoid the run_python name clash
     vectorstore,
 )
 from code_agent.config import LISA_API_KEY, LISA_BASE_URL, LISA_MODEL
+
+mlflow.set_experiment("code-agent")
+mlflow.langchain.autolog()  # every graph.invoke becomes a trace; view with `uv run mlflow ui`
 
 # Qwen3-Coder's recommended sampling; greedy decoding makes it repeat itself.
 llm = ChatOpenAI(base_url=LISA_BASE_URL, api_key=LISA_API_KEY, model=LISA_MODEL,
